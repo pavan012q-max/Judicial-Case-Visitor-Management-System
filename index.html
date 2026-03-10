@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Judicial Case & Visitor System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --court-blue: #1e293b;
+            --gold: #c5a059;
+            --gold-hover: #b08d48;
+            --bg: #f1f5f9;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--navy);
+        }
+
+        header {
+            position: relative;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)),
+                url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        nav {
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--navy);
+            padding: 20px 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            color: var(--gold);
+            background: #f8fafc;
+        }
+
+        nav button.active-nav {
+            color: var(--gold);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        section {
+            display: none;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--navy);
+        }
+
+        h3 {
+            border-bottom: 2px solid var(--gold);
+            display: inline-block;
+            margin-bottom: 25px;
+            padding-bottom: 5px;
+        }
+
+        /* Fixed Input Styling - Removed Red Background for Visibility */
+        input, select {
+            padding: 12px;
+            width: 100%;
+            margin: 10px 0 20px 0;
+            border: 1px solid #cbd5e1;
+            box-sizing: border-box;
+            font-size: 16px;
+            background: #ffffff; /* Changed from #b82525 */
+            color: var(--navy);
+        }
+
+        .submit-btn {
+            background-color: var(--navy);
+            color: var(--gold);
+            padding: 15px 30px;
+            border: 1px solid var(--gold);
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--gold);
+            color: var(--navy);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        th {
+            background-color: var(--navy);
+            color: var(--gold);
+            text-align: left;
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-left: 5px solid var(--gold);
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // Check Login Status
+        if(localStorage.getItem("isLoggedIn") !== "true"){
+            // Note: For testing purposes, you can comment this out 
+            // if you haven't built login.html yet.
+            console.log("Not logged in. Redirecting...");
+            // window.location.href = "login.html"; 
+        }
+    </script>
+
+    <header>
+        <h2>Judicial Information Portal</h2>
+        <p>Official Repository of Case Records & Visitor Logistics</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection(event, 'home')" class="active-nav">Home</button>
+        <button onclick="showSection(event, 'case')">Search Records</button>
+        <button onclick="showSection(event, 'addCase')">File New Case</button>
+        <button onclick="showSection(event, 'visitor')">Visitor Log</button>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <section id="home" class="active">
+        <div class="card" style="text-align: center;">
+            <h3>Administrative Overview</h3>
+            <p>Welcome to the secure Digital Judicial Interface. This system provides real-time access to case statuses,
+                hearing schedules, and visitor tracking for court security.</p>
+        </div>
+    </section>
+
+    <section id="case">
+        <div class="card">
+            <h3>Case Document Inquiry</h3>
+            <input type="text" id="caseNumberSearch" placeholder="Enter Case Reference Number (e.g., 2024-001)">
+            <button class="submit-btn" onclick="searchCase()">Retrieve Record</button>
+            <div id="caseResult"></div>
+        </div>
+    </section>
+
+    <section id="addCase">
+        <div class="card">
+            <h3>Submit New Case Filing</h3>
+            <input type="text" id="newCaseNumber" placeholder="Case Identification Number">
+            <input type="text" id="caseTitle" placeholder="Case Title (e.g., State vs. Doe)">
+
+            <select id="caseStatus">
+                <option value="Pending Review">Pending Review</option>
+                <option value="Active Proceedings">Active Proceedings</option>
+                <option value="Finalized / Closed">Finalized / Closed</option>
+            </select>
+
+            <label>Scheduled Hearing Date</label>
+            <input type="date" id="hearingDate">
+            <input type="text" id="judgeName" placeholder="Presiding Judge">
+
+            <button class="submit-btn" onclick="addCase()">Commit to Registry</button>
+        </div>
+    </section>
+
+    <section id="visitor">
+        <div class="card">
+            <h3>Security: Visitor Check-In</h3>
+            <input type="text" id="visitorName" placeholder="Full Name of Visitor">
+            <input type="text" id="visitorPurpose" placeholder="Authorized Purpose of Visit">
+            <button class="submit-btn" onclick="addVisitor()">Log Entry</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name of Visitor</th>
+                    <th>Purpose</th>
+                    <th>Check-In Time</th>
+                </tr>
+            </thead>
+            <tbody id="visitorTable"></tbody>
+        </table>
+    </section>
+
+    <script>
+        // Navigation Logic
+        function showSection(event, id) {
+            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+
+            document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active-nav"));
+            event.currentTarget.classList.add("active-nav");
+        }
+
+        // Case Management Logic
+        function addCase() {
+            const caseNo = document.getElementById("newCaseNumber").value.trim();
+            const title = document.getElementById("caseTitle").value.trim();
+            const status = document.getElementById("caseStatus").value;
+            const hearing = document.getElementById("hearingDate").value;
+            const judge = document.getElementById("judgeName").value.trim();
+
+            if (!caseNo || !title || !hearing) {
+                alert("Please fill in the Case ID, Title, and Date.");
+                return;
+            }
+
+            let cases = JSON.parse(localStorage.getItem("cases")) || {};
+            
+            cases[caseNo] = {
+                title: title,
+                status: status,
+                judge: judge || "TBD",
+                nextHearing: hearing
+            };
+
+            localStorage.setItem("cases", JSON.stringify(cases));
+            alert("Case successfully added to the database.");
+            
+            // Clear fields
+            document.getElementById("newCaseNumber").value = "";
+            document.getElementById("caseTitle").value = "";
+            document.getElementById("hearingDate").value = "";
+            document.getElementById("judgeName").value = "";
+        }
+
+        function searchCase() {
+            const caseNo = document.getElementById("caseNumberSearch").value.trim();
+            const resultDiv = document.getElementById("caseResult");
+            const cases = JSON.parse(localStorage.getItem("cases")) || {};
+
+            if (cases[caseNo]) {
+                const data = cases[caseNo];
+                resultDiv.innerHTML = `
+                    <div class="result-box">
+                        <p><strong>Title:</strong> ${data.title}</p>
+                        <p><strong>Status:</strong> ${data.status}</p>
+                        <p><strong>Presiding Judge:</strong> ${data.judge}</p>
+                        <p><strong>Scheduled Hearing:</strong> ${data.nextHearing}</p>
+                    </div>`;
+            } else {
+                resultDiv.innerHTML = "<p style='color:red; margin-top:20px;'>Case record not found.</p>";
+            }
+        }
+
+        // Visitor Management Logic
+        function addVisitor() {
+            const name = document.getElementById("visitorName").value.trim();
+            const purpose = document.getElementById("visitorPurpose").value.trim();
+
+            if (!name || !purpose) {
+                alert("Visitor information is incomplete.");
+                return;
+            }
+
+            const visitor = {
+                name: name,
+                purpose: purpose,
+                time: new Date().toLocaleString()
+            };
+
+            let visitors = JSON.parse(localStorage.getItem("visitors")) || [];
+            visitors.unshift(visitor);
+            localStorage.setItem("visitors", JSON.stringify(visitors));
+
+            displayVisitors();
+            document.getElementById("visitorName").value = "";
+            document.getElementById("visitorPurpose").value = "";
+        }
+
+        function displayVisitors() {
+            const visitors = JSON.parse(localStorage.getItem("visitors")) || [];
+            const table = document.getElementById("visitorTable");
+            table.innerHTML = visitors.map(v => `
+                <tr>
+                    <td>${v.name}</td>
+                    <td>${v.purpose}</td>
+                    <td>${v.time}</td>
+                </tr>
+            `).join('');
+        }
+
+        function logout(){
+            localStorage.removeItem("isLoggedIn");
+            alert("Logged out successfully.");
+            // window.location.href = "login.html";
+        }
+
+        // Run on load
+        displayVisitors();
+    </script>
+</body>
+</html>
